@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <title>L6 + L2 Blueprint Update — Xiaomi Robot Vacuum 5 Pro</title>
+    <style>
+        @page { size: A4 landscape; margin: 15mm; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 11px; line-height: 1.4; color: #333; background: white; }
+        .page { width: 100%; page-break-after: always; padding: 10px; }
+        .page:last-child { page-break-after: avoid; }
+        h1 { text-align: center; font-size: 20px; margin-bottom: 5px; color: #1a1a1a; }
+        .subtitle { text-align: center; color: #666; font-size: 12px; margin-bottom: 15px; }
+        .proportion-box { background: #f8f8f8; border: 1px solid #ddd; border-radius: 8px; padding: 12px 20px; margin-bottom: 15px; }
+        .proportion-title { font-weight: bold; margin-bottom: 10px; font-size: 12px; }
+        .proportion-row { display: flex; align-items: center; margin-bottom: 6px; }
+        .proportion-label { width: 45px; font-weight: bold; font-size: 11px; }
+        .bar-container { flex: 1; height: 24px; background: #e0e0e0; border-radius: 4px; display: flex; overflow: hidden; }
+        .bar-existing { background: #4CAF50; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 10px; }
+        .bar-new { background: #FF9800; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 10px; }
+        .proportion-note { text-align: center; color: #888; font-size: 10px; margin-top: 8px; }
+        .columns { display: flex; gap: 15px; }
+        .column { flex: 1; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+        .col-header { padding: 10px 15px; font-weight: bold; font-size: 14px; color: white; }
+        .col-before .col-header { background: #4CAF50; }
+        .col-after .col-header { background: #FF9800; }
+        .col-content { padding: 12px 15px; }
+        .category { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #eee; }
+        .category:last-child { border-bottom: none; margin-bottom: 0; }
+        .cat-name { font-weight: bold; color: #1976D2; font-size: 11px; margin-bottom: 2px; }
+        .cat-count { background: #e3f2fd; color: #1976D2; padding: 1px 6px; border-radius: 8px; font-size: 9px; float: right; }
+        .cat-params { color: #666; font-size: 10px; }
+        .warning { background: #fff3e0; border-left: 3px solid #FF9800; padding: 8px 12px; margin-top: 12px; border-radius: 0 6px 6px 0; font-size: 10px; }
+        .warning strong { color: #e65100; }
+        .existing-badge { background: #f0f0f0; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+        .badge-count { background: #4CAF50; color: white; padding: 2px 10px; border-radius: 10px; font-weight: bold; font-size: 11px; }
+        .l2-box { background: #e8f5e9; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; }
+        .l2-title { font-weight: bold; color: #2e7d32; font-size: 11px; margin-bottom: 4px; }
+        .l2-value { font-size: 11px; }
+        .l2-options { color: #666; font-size: 9px; margin-top: 2px; }
+        .l6-header { font-weight: bold; color: #f57c00; font-size: 11px; margin-bottom: 8px; padding-bottom: 4px; border-bottom: 2px solid #ffe0b2; }
+        .l6-block { margin-bottom: 10px; }
+        .l6-title { font-weight: bold; font-size: 10px; margin-bottom: 4px; }
+        .l6-red { color: #d32f2f; }
+        .l6-purple { color: #7b1fa2; }
+        .l6-blue { color: #1976d2; }
+        .l6-orange { color: #f57c00; }
+        .l6-list { list-style: none; padding: 0; margin: 0; }
+        .l6-list li { padding: 2px 0 2px 12px; position: relative; font-size: 9px; color: #555; }
+        .l6-list li::before { content: "→"; position: absolute; left: 0; color: #999; font-size: 8px; }
+        @media print { body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } .bar-existing, .bar-new, .col-header, .badge-count, .l2-box { -webkit-print-color-adjust: exact !important; } }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <h1>Xiaomi Robot Vacuum 5 Pro — L6 + L2 Blueprint Update</h1>
+        <p class="subtitle">Skutečné proporce: 28 stávajících parametrů + 5 nových (~18% nárůst)</p>
+
+        <div class="proportion-box">
+            <div class="proportion-title">Vizualizace objemu změn</div>
+            <div class="proportion-row">
+                <span class="proportion-label">PŘED</span>
+                <div class="bar-container">
+                    <div class="bar-existing" style="width: 100%;">28 parametrů</div>
+                </div>
+            </div>
+            <div class="proportion-row">
+                <span class="proportion-label">PO</span>
+                <div class="bar-container">
+                    <div class="bar-existing" style="width: 85%;">28 parametrů</div>
+                    <div class="bar-new" style="width: 15%;">+5</div>
+                </div>
+            </div>
+            <p class="proportion-note">L6 + L2 přidává ~18% k celkovému počtu parametrů — cílené rozšíření, ne zásadní přestavba</p>
+        </div>
+
+        <div class="columns">
+            <div class="column col-before">
+                <div class="col-header">PŘED (28 parametrů)</div>
+                <div class="col-content">
+                    <div class="category">
+                        <div class="cat-name">Hlavní charakteristiky <span class="cat-count">4</span></div>
+                        <div class="cat-params">Výrobce, Barva, Údržba, Pro alergiky</div>
+                    </div>
+                    <div class="category">
+                        <div class="cat-name">Navigace a překážky <span class="cat-count">8</span></div>
+                        <div class="cat-params">Druh navigace, Úroveň navigace, S kamerou, Rozeznání překážek, Náročnost prostoru, Velikost domácnosti, Virtuální zábrana, Max výška překážky...</div>
+                    </div>
+                    <div class="category">
+                        <div class="cat-name">Povrchy a mazlíčci <span class="cat-count">5</span></div>
+                        <div class="cat-params">Typ podlah, Mopování a koberce, Pro koberce, Pro domácnosti se zvířaty, HEPA filtr</div>
+                    </div>
+                    <div class="category">
+                        <div class="cat-name">Funkce a vlastnosti <span class="cat-count">6</span></div>
+                        <div class="cat-params">Mopování 2v1, WiFi, Časový rozvrh, Automatické vysypání, Mobilní aplikace...</div>
+                    </div>
+                    <div class="category">
+                        <div class="cat-name">Baterie a technické <span class="cat-count">5</span></div>
+                        <div class="cat-params">Kapacita, Doba provozu, Hlučnost, Sací výkon, Výška robota...</div>
+                    </div>
+                    <div class="warning">
+                        <strong>⚠ Chybí informace pro LLM agenty:</strong><br>
+                        Pro koho produkt NENÍ vhodný? Co NENAHRAZUJE? Jaké má limity?
+                    </div>
+                </div>
+            </div>
+            <div class="column col-after">
+                <div class="col-header">PO (33 parametrů)</div>
+                <div class="col-content">
+                    <div class="existing-badge">
+                        <span><strong>Stávající parametry</strong> — beze změny</span>
+                        <span class="badge-count">28</span>
+                    </div>
+                    <div class="l2-box">
+                        <div class="l2-title">+ L2: Primární využití</div>
+                        <div class="l2-value"><strong>primary_use_case:</strong> denní údržba</div>
+                        <div class="l2-options">(možnosti: denní údržba | hloubkové čištění | mopování | domácnost se zvířaty)</div>
+                    </div>
+                    <div class="l6-header">+ L6: Bezpečnostní hranice (4 pole)</div>
+                    <div class="l6-block">
+                        <div class="l6-title l6-red">Pro koho není ideální volbou:</div>
+                        <ul class="l6-list">
+                            <li>Domácnosti s velmi vysokými koberci (nad 2 cm) — robot je nepřejede</li>
+                            <li>Nízký nábytek (pod 8,8 cm) — robot se pod něj nevejde</li>
+                            <li>Časté rozlité tekutiny — robot mopuje, ale neodvysává kaluže</li>
+                            <li>Velké komerční prostory — baterie je dimenzovaná pro domácnosti</li>
+                        </ul>
+                    </div>
+                    <div class="l6-block">
+                        <div class="l6-title l6-purple">Co tento robot nenahrazuje:</div>
+                        <ul class="l6-list">
+                            <li>Klasický vysavač — robot je skvělý na denní údržbu, ne na hloubkové čištění</li>
+                            <li>Mokrý vysavač — mopuje, ale rozlitou vodu neodsaje</li>
+                            <li>HEPA filtraci — má EPA H11-H12, což je dobrá, ale ne nejvyšší třída</li>
+                        </ul>
+                    </div>
+                    <div class="l6-block">
+                        <div class="l6-title l6-blue">Na co se připravit:</div>
+                        <ul class="l6-list">
+                            <li>Potřebuje WiFi 2,4 GHz pro plnou funkčnost aplikace</li>
+                            <li>Kartáče je dobré vyčistit každé 1–2 týdny</li>
+                            <li>Sáček ve stanici vydrží cca 75 dní, pak výměna</li>
+                        </ul>
+                    </div>
+                    <div class="l6-block">
+                        <div class="l6-title l6-orange">Dobré vědět:</div>
+                        <ul class="l6-list">
+                            <li>Robot má kameru — pokud vám záleží na soukromí, zvažte to</li>
+                            <li>Stanice používá horkou vodu (80 °C) — pozor při manipulaci</li>
+                            <li>EPA filtrace je dobrá, ale pro těžké alergiky může být nedostatečná</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
